@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Developer | Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 60%
+            );
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 48px rgba(102, 126, 234, 0.6);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .avatar-icon {
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .bio {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .location {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .link-card:hover::before {
+            opacity: 1;
+        }
+
+        .link-card:active {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .link-icon {
+            font-size: 24px;
+            margin-right: 16px;
+            position: relative;
+            z-index: 1;
+            width: 32px;
+            text-align: center;
+        }
+
+        .link-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .link-subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .link-arrow {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card:hover .link-arrow {
+            color: rgba(255, 255, 255, 0.9);
+            transform: translateX(4px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-text a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #667eea;
+        }
+
+        /* Staggered animation for link cards */
+        .link-card:nth-child(1) { animation: fadeInUp 0.5s ease-out 0.1s both; }
+        .link-card:nth-child(2) { animation: fadeInUp 0.5s ease-out 0.2s both; }
+        .link-card:nth-child(3) { animation: fadeInUp 0.5s ease-out 0.3s both; }
+        .link-card:nth-child(4) { animation: fadeInUp 0.5s ease-out 0.4s both; }
+        .link-card:nth-child(5) { animation: fadeInUp 0.5s ease-out 0.5s both; }
+        .link-card:nth-child(6) { animation: fadeInUp 0.5s ease-out 0.6s both; }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 24px 16px;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .bio {
+                font-size: 15px;
+            }
+
+            .link-card {
+                padding: 14px 16px;
+            }
+
+            .link-icon {
+                font-size: 22px;
+            }
+
+            .link-title {
+                font-size: 15px;
+            }
+        }
+
+        /* Focus states for accessibility */
+        .link-card:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .link-card:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .link-card:focus-visible {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <div class="avatar">
+                <span class="avatar-icon">&#128187;</span>
+            </div>
+            <h1 class="name">Alex Developer</h1>
+            <p class="bio">Full-stack developer & tech enthusiast</p>
+            <p class="location">
+                <span>&#128205;</span>
+                San Francisco, CA
+            </p>
+        </div>
+
+        <div class="links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-card">
+                <span class="link-icon">&#128025;</span>
+                <div class="link-content">
+                    <div class="link-title">GitHub</div>
+                    <div class="link-subtitle">Check out my projects</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-card">
+                <span class="link-icon">&#128188;</span>
+                <div class="link-content">
+                    <div class="link-title">LinkedIn</div>
+                    <div class="link-subtitle">Connect with me</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="link-card">
+                <span class="link-icon">&#128038;</span>
+                <div class="link-content">
+                    <div class="link-title">Twitter / X</div>
+                    <div class="link-subtitle">Follow my thoughts</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+
+            <a href="https://portfolio.dev" target="_blank" rel="noopener noreferrer" class="link-card">
+                <span class="link-icon">&#127912;</span>
+                <div class="link-content">
+                    <div class="link-title">Portfolio</div>
+                    <div class="link-subtitle">View my work</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+
+            <a href="https://blog.dev" target="_blank" rel="noopener noreferrer" class="link-card">
+                <span class="link-icon">&#128221;</span>
+                <div class="link-content">
+                    <div class="link-title">Blog</div>
+                    <div class="link-subtitle">Read my articles</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+
+            <a href="mailto:alex@developer.com" class="link-card">
+                <span class="link-icon">&#9993;</span>
+                <div class="link-content">
+                    <div class="link-title">Email</div>
+                    <div class="link-subtitle">Get in touch</div>
+                </div>
+                <span class="link-arrow">&#8594;</span>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p class="footer-text">
+                Made with &#10084; by <a href="#">Alex Developer</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Add click tracking (optional analytics placeholder)
+        document.querySelectorAll('.link-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const linkTitle = this.querySelector('.link-title').textContent;
+                console.log(`Link clicked: ${linkTitle}`);
+
+                // Optional: Add ripple effect on click
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation keyframes dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for scroll animations (if page becomes scrollable)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Keyboard navigation enhancement
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-nav');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('keyboard-nav');
+        });
+    </script>
+</body>
+</html>
